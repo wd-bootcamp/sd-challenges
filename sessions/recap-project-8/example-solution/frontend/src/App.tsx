@@ -77,7 +77,7 @@ export default function App() {
             void authClient.signIn.social({
               provider: "github",
               // After the login GitHub sends the browser back to the page.
-              callbackURL: window.location.origin,
+              callbackURL: "/",
             })
           }
         >

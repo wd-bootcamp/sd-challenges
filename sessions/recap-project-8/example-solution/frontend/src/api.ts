@@ -2,14 +2,11 @@ import { createAuthClient } from "better-auth/react";
 
 import type { Card, NewCard } from "./types";
 
-// The backend allows requests from http://localhost:5173 (CORS).
-export const API_URL = "http://localhost:3001/api";
+// Vite forwards /api to the backend (see vite.config.ts).
+export const API_URL = "/api";
 
-// The Better Auth client: log in, log out and the session of the page. It talks to /api/auth of the API.
-export const authClient = createAuthClient({
-  baseURL: new URL(API_URL).origin,
-  fetchOptions: { credentials: "include" },
-});
+// The Better Auth client: log in, log out and the session of the page. It talks to /api/auth on the same address.
+export const authClient = createAuthClient();
 
 /** Reads the error message of the API ({ "error": "..." }) or falls back to a general one. */
 async function getErrorMessage(response: Response): Promise<string> {
@@ -22,13 +19,11 @@ async function getErrorMessage(response: Response): Promise<string> {
   return `Request failed (${response.status})`;
 }
 
-// credentials: "include" makes the browser send the session cookie to the API (another origin).
 async function request(
   path: string,
   init: RequestInit = {}
 ): Promise<Response> {
   const response = await fetch(`${API_URL}${path}`, {
-    credentials: "include",
     headers: init.body ? { "Content-Type": "application/json" } : undefined,
     ...init,
   });
@@ -38,7 +33,7 @@ async function request(
 
 /** The fetcher for `useSWR`. */
 export async function fetcher(url: string): Promise<Card[]> {
-  const response = await fetch(url, { credentials: "include" });
+  const response = await fetch(url);
   if (!response.ok) throw new Error(await getErrorMessage(response));
   const data: Card[] = await response.json();
   return data;

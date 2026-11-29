@@ -3,7 +3,7 @@ import { Schema, model, type HydratedDocument } from "mongoose";
 import type { Card } from "../types";
 
 type CardDocument = {
-  userId: string;
+  owner: string;
   question: string;
   answer: string;
   topic: string;
@@ -12,7 +12,7 @@ type CardDocument = {
 
 const cardSchema = new Schema<CardDocument>({
   // The id of the user who owns the card. It comes from the session, never from the request.
-  userId: { type: String, required: true, index: true },
+  owner: { type: String, required: true, index: true },
   question: {
     type: String,
     required: [true, "question is required"],

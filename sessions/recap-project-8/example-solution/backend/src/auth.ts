@@ -11,7 +11,6 @@ export const auth = betterAuth({
   database: mongodbAdapter(client.db()),
   baseURL: requireEnv("BETTER_AUTH_URL"),
   secret: requireEnv("BETTER_AUTH_SECRET"),
-  trustedOrigins: [requireEnv("FRONTEND_URL")],
   socialProviders: {
     github: {
       clientId: requireEnv("GITHUB_CLIENT_ID"),

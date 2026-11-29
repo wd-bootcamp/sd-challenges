@@ -11,26 +11,26 @@ cardsRouter.use(requireAuth);
 
 // GET /api/cards: only the cards of the logged-in user
 cardsRouter.get("/", async (_request, response) => {
-  const userId: string = response.locals.user.id;
-  const docs = await CardModel.find({ userId });
+  const owner: string = response.locals.userId;
+  const docs = await CardModel.find({ owner });
   response.json(docs.map(toCard));
 });
 
 // POST /api/cards
 cardsRouter.post("/", async (request, response) => {
-  const userId: string = response.locals.user.id;
+  const owner: string = response.locals.userId;
   const { question, answer, topic } = request.body as NewCard;
-  // Take the three fields by name: a `userId` or `known` in the body must not get through.
-  const doc = await CardModel.create({ userId, question, answer, topic });
+  // Take the three fields by name: an `owner` or `known` in the body must not get through.
+  const doc = await CardModel.create({ owner, question, answer, topic });
   response.status(201).json(toCard(doc));
 });
 
 // PUT /api/cards/:id
 cardsRouter.put("/:id", async (request, response) => {
-  const userId: string = response.locals.user.id;
+  const owner: string = response.locals.userId;
   const { question, answer, topic, known } = request.body as NewCard;
   // The filter has the owner too: a card of another user is "not found".
-  const doc = await CardModel.findOne({ _id: request.params.id, userId });
+  const doc = await CardModel.findOne({ _id: request.params.id, owner });
 
   if (!doc) {
     response.status(404).json({ error: "Card not found" });
@@ -45,10 +45,10 @@ cardsRouter.put("/:id", async (request, response) => {
 
 // DELETE /api/cards/:id
 cardsRouter.delete("/:id", async (request, response) => {
-  const userId: string = response.locals.user.id;
+  const owner: string = response.locals.userId;
   const doc = await CardModel.findOneAndDelete({
     _id: request.params.id,
-    userId,
+    owner,
   });
 
   if (!doc) {

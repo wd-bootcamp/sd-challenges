@@ -1,5 +1,4 @@
 import { toNodeHandler } from "better-auth/node";
-import cors from "cors";
 import express from "express";
 
 import { auth } from "./auth";
@@ -9,9 +8,8 @@ import { cardsRouter } from "./routes/cards";
 
 export const app = express();
 
-// The React app runs on another origin (port 5173), so the browser needs CORS headers.
-// credentials: true lets the browser send the session cookie to this API.
-app.use(cors({ origin: "http://localhost:5173", credentials: true }));
+// No CORS: the page calls /api on its own address (port 5173) and Vite forwards it to this server.
+// For the browser, page and API are one address, so the session cookie travels by itself.
 
 // Better Auth answers everything under /api/auth: login, callback, session, logout.
 // It reads the body itself, so it must come before express.json().

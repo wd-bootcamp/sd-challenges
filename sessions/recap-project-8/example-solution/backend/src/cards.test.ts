@@ -49,7 +49,7 @@ describe("cards API", () => {
 
     expect(findOne).toHaveBeenCalledWith({
       _id: "6b0c9053c8a6139456d2f387",
-      userId: "user-a",
+      owner: "user-a",
     });
     expect(response.status).toBe(404);
     expect(response.body).toEqual({ error: "Card not found" });
