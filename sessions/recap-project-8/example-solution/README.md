@@ -25,14 +25,14 @@ Run the tests with `npm test` in `backend/` and in `frontend/`. Both end on thei
 
 All errors have the shape `{ "error": "message" }`. A card is `{ id, question, answer, topic, known }`.
 
-| Route                   | Success                           | Errors                         |
-| ----------------------- | --------------------------------- | ------------------------------ |
-| `GET /api/health`       | `200` `{ "status": "ok" }`        |                                |
-| `GET /api/me`           | `200` `{ id, name }`              | `401`                          |
-| `GET /api/cards`        | `200` the cards of the user       | `401`                          |
-| `POST /api/cards`       | `201` the new card                | `400`, `401`                   |
-| `PUT /api/cards/:id`    | `200` the updated card            | `400`, `401`, `404`            |
-| `DELETE /api/cards/:id` | `204`                             | `401`, `404`                   |
+| Route                   | Success                     | Errors              |
+| ----------------------- | --------------------------- | ------------------- |
+| `GET /api/health`       | `200` `{ "status": "ok" }`  |                     |
+| `GET /api/me`           | `200` `{ id, name }`        | `401`               |
+| `GET /api/cards`        | `200` the cards of the user | `401`               |
+| `POST /api/cards`       | `201` the new card          | `400`, `401`        |
+| `PUT /api/cards/:id`    | `200` the updated card      | `400`, `401`, `404` |
+| `DELETE /api/cards/:id` | `204`                       | `401`, `404`        |
 
 The login routes are the ones of Better Auth under `/api/auth`.
 

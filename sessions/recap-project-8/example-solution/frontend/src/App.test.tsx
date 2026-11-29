@@ -5,5 +5,7 @@ import App from "./App";
 it("shows the heading", () => {
   render(<App />);
 
-  expect(screen.getByRole("heading", { name: "Flashcards" })).toBeInTheDocument();
+  expect(
+    screen.getByRole("heading", { name: "Flashcards" })
+  ).toBeInTheDocument();
 });

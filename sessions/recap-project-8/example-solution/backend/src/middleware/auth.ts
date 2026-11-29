@@ -7,11 +7,7 @@ import { auth } from "../auth";
  * Lets the request pass when the session cookie belongs to a user, otherwise answers 401.
  * The user is kept in `response.locals.user`: the routes read the owner from there, never from the request.
  */
-export const requireAuth: RequestHandler = async (
-  request,
-  response,
-  next
-) => {
+export const requireAuth: RequestHandler = async (request, response, next) => {
   const session = await auth.api.getSession({
     headers: fromNodeHeaders(request.headers),
   });

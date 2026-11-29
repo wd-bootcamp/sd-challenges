@@ -23,7 +23,10 @@ async function getErrorMessage(response: Response): Promise<string> {
 }
 
 // credentials: "include" makes the browser send the session cookie to the API (another origin).
-async function request(path: string, init: RequestInit = {}): Promise<Response> {
+async function request(
+  path: string,
+  init: RequestInit = {}
+): Promise<Response> {
   const response = await fetch(`${API_URL}${path}`, {
     credentials: "include",
     headers: init.body ? { "Content-Type": "application/json" } : undefined,

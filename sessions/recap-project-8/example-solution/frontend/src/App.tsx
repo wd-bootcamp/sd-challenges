@@ -14,10 +14,12 @@ import type { Card, NewCard } from "./types";
 
 /** The cards of the logged-in user: form and list. */
 function Cards() {
-  const { data: cards, error, isLoading, mutate } = useSWR<Card[]>(
-    `${API_URL}/cards`,
-    fetcher
-  );
+  const {
+    data: cards,
+    error,
+    isLoading,
+    mutate,
+  } = useSWR<Card[]>(`${API_URL}/cards`, fetcher);
 
   // After every change, load the list again.
   async function handleAdd(card: Omit<NewCard, "known">) {
@@ -65,7 +67,9 @@ export default function App() {
     <main>
       <h1>Flashcards</h1>
       {isPending && <p>Loading…</p>}
-      {error && <p role="alert">Could not reach the server. Is the backend running?</p>}
+      {error && (
+        <p role="alert">Could not reach the server. Is the backend running?</p>
+      )}
       {!isPending && !session && !error && (
         <button
           type="button"

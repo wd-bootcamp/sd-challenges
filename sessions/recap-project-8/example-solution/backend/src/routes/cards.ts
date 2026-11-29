@@ -46,7 +46,10 @@ cardsRouter.put("/:id", async (request, response) => {
 // DELETE /api/cards/:id
 cardsRouter.delete("/:id", async (request, response) => {
   const userId: string = response.locals.user.id;
-  const doc = await CardModel.findOneAndDelete({ _id: request.params.id, userId });
+  const doc = await CardModel.findOneAndDelete({
+    _id: request.params.id,
+    userId,
+  });
 
   if (!doc) {
     response.status(404).json({ error: "Card not found" });

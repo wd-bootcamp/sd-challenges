@@ -76,7 +76,9 @@ export default function CardItem({ card, onUpdate, onDelete }: CardItemProps) {
         <input
           type="checkbox"
           checked={card.known}
-          onChange={() => run(() => onUpdate(card.id, { ...card, known: !card.known }))}
+          onChange={() =>
+            run(() => onUpdate(card.id, { ...card, known: !card.known }))
+          }
         />
         Known
       </label>
