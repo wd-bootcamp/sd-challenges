@@ -1,6 +1,6 @@
-# HTML Forms: Demo End
+# Forms and Inputs: Demo End
 
-This is the end version of the HTML Forms Demo.
+This is the end version of the Forms and Inputs demo: a live greeting for one input field (Part 1), then a form that reads its values on submit with `event.target.elements` and `FormData` (Part 2).
 
 ## Development
 

@@ -1,4 +1,4 @@
-# JS Inputs and Strings: Input to Uppercase and Lowercase
+# Forms and Inputs: Input to Uppercase and Lowercase
 
 ## Tasks
 
@@ -8,7 +8,7 @@ Convert the input value to lowercase when a second button is clicked.
 - [ ] Assign the second button to a variable.
 - [ ] Add an event listener to the second button that converts the input value to lowercase when clicked.
 
-Hint: Access the input value by using `.value` on the input element.
+Hint: Access the input value by using `.value` on the input element. The string methods (`.toUpperCase()`, `.toLowerCase()`, …) are listed in the reference section of the handout.
 
 ## Notes
 
