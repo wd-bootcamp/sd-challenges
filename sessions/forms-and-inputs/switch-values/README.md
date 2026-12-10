@@ -1,4 +1,4 @@
-# JS Inputs and Strings: Switch Values
+# Forms and Inputs: Switch Values
 
 ## Tasks
 

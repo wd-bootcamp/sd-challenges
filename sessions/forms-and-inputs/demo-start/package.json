@@ -1,7 +1,7 @@
 {
   "name": "forms-and-inputs_demo-start",
   "version": "0.0.0-unreleased",
-  "description": "html-forms: demo-end",
+  "description": "forms-and-inputs: demo-start",
   "main": "index.html",
   "scripts": {
     "start": "npx -y live-server@latest --port=3000"
