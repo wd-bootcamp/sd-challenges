@@ -1,10 +1,13 @@
-# Handle Form Submit
+# Forms and Inputs: Handle Form Submit
 
 Use JavaScript to react to the form submission.
 
-Log all form data (in object form) into the console in the submit event handler.
+## Tasks
 
-Make sure the form is reset and the First Name input is focused after submission.
+- [ ] Add a `submit` event listener to the form and prevent the default behavior of the form submission.
+- [ ] Read the **first name** and the **last name** with `event.target.elements` and log them to the console.
+- [ ] Log **all** form data as an object to the console (hint: `FormData` and `Object.fromEntries()`).
+- [ ] Make sure the form is reset and the first name input is focused after the submission (hint: look at the reference section of the handout).
 
 > 💡 You only have to touch the [`js/index.js`](./js/index.js) file.
 

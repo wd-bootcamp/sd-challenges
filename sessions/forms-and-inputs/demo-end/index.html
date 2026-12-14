@@ -6,30 +6,31 @@
       name="viewport"
       content="width=device-width, initial-scale=1, shrink-to-fit=no"
     />
-    <title>HTML Forms: Demo End</title>
+    <title>Forms and Inputs: Demo End</title>
     <link rel="stylesheet" href="./css/styles.css" />
+    <script src="./js/index.js" defer></script>
   </head>
   <body>
     <h1>🎈 Let's celebrate! 🎁</h1>
-    <h2 id="title">Private Birthday Party Picker</h2>
-    <p id="description">
+    <h2>Private Birthday Party Picker</h2>
+    <p>
       Let's celebrate - it's my birthday! Please give me your name, email, your
       preferred party date and how many friends you will bring to my birthday
       party.
     </p>
-    <form aria-labelledby="title" aria-describedby="description">
-      <fieldset>
-        <legend>Personal Information</legend>
-        <label for="input-name">Name:</label>
-        <input id="input-name" type="text" required />
-        <label for="input-email">Email:</label>
-        <input id="input-email" type="email" required minlength="4" />
-      </fieldset>
+    <form data-js="form">
+      <label for="name">Name:</label>
+      <input id="name" data-js="name" name="name" type="text" required />
+      <p data-js="greeting"></p>
 
-      <label for="input-date">Your favorite date:</label>
-      <input id="input-date" type="date" />
-      <label for="select-guests">How many friends will join you?</label>
-      <select id="select-guests">
+      <label for="email">Email:</label>
+      <input id="email" name="email" type="email" />
+
+      <label for="date">Your favorite date:</label>
+      <input id="date" name="date" type="date" />
+
+      <label for="guests">How many friends will join you?</label>
+      <select id="guests" name="guests">
         <option value="">--Please choose an option--</option>
         <option value="none">I will come alone.</option>
         <option value="one">I will bring one friend.</option>

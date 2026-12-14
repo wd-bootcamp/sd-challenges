@@ -1,4 +1,4 @@
-# Checkbox Input
+# Forms and Inputs: Checkbox Input
 
 TOS is short for Terms of Service. Here, the `alert()` in the submit event handler should only be called if the `tos` checkbox has been checked.
 

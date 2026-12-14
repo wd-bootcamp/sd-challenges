@@ -1,6 +1,6 @@
-# HTML Forms: Demo Start
+# Forms and Inputs: Demo Start
 
-This is the starter of the HTML Forms Demo.
+This is the starter of the Forms and Inputs demo.
 
 ## Development
 

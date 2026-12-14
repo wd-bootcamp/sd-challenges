@@ -1,4 +1,4 @@
-# JS Inputs and Strings: Input to Uppercase and Lowercase
+# Forms and Inputs: Input to Uppercase and Lowercase
 
 ## Tasks
 

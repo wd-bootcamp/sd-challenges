@@ -1,13 +1,14 @@
 {
   "name": "forms-and-inputs_demo-end",
   "version": "0.0.0-unreleased",
-  "description": "html-forms: demo-end",
+  "description": "forms-and-inputs: demo-end",
   "main": "index.html",
   "scripts": {
-    "start": "npx -y live-server@latest --port=3000"
+    "start": "npx -y live-server@latest --port=3000",
+    "lint": "npx eslint ."
   },
   "nf": {
-    "template": "html-css"
+    "template": "html-css-js-static"
   },
   "private": true
 }

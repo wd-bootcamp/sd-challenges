@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, shrink-to-fit=no"
+    />
+    <title>Forms and Inputs: Character Counter</title>
+    <link rel="stylesheet" href="./css/styles.css" />
+    <script src="./js/index.js" defer></script>
+  </head>
+  <body>
+    <form class="form">
+      <label for="message">Your message:</label>
+      <textarea
+        id="message"
+        class="form__input"
+        data-js="message"
+        rows="5"
+        maxlength="80"
+      ></textarea>
+      <p class="counter" data-js="counter">0 / 80 characters</p>
+    </form>
+  </body>
+</html>
